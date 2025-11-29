@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Prediksi Kualitas Anggur</title>
+    <style>
+      body {
+        font-family: Arial;
+        max-width: 700px;
+        margin: auto;
+        padding: 20px;
+      }
+      label {
+        display: inline-block;
+        width: 220px;
+        margin-top: 8px;
+      }
+      input {
+        width: 100px;
+        padding: 4px;
+      }
+      .btn {
+        padding: 8px 16px;
+        background: #4caf50;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      .result {
+        margin-top: 20px;
+        padding: 10px;
+        background: #f0f0f0;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>🔮 Prediksi Kualitas Anggur (Wine Quality)</h2>
+    <form method="post" action="/predict">
+      {% for name in features %}
+      <label>{{ name }}:</label>
+      <input
+        type="number"
+        step="any"
+        name="f{{ loop.index0 }}"
+        required
+      /><br />
+      {% endfor %}
+      <br />
+      <button type="submit" class="btn">Prediksi</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">{{ prediction }}</div>
+    {% endif %}
+  </body>
+</html>
